@@ -1,0 +1,26 @@
+## This is a daemon for PA-EQ : /usr/bin/start-pulseaudio-equalizer
+
+while ! pulseaudio --check ; do sleep 1; done
+
+while true ; do 
+	while pactl list sinks | grep -q "auto_null"  ; do sleep 1 ; done
+	pulseaudio-equalizer enable &
+	while pactl list sinks | grep -q "LADSPA Plugin Multiband EQ"  ; do sleep 10 ; done 
+	sleep 1
+done
+
+## To launch the daemon at session startup : /etc/xdg/autostart/pulseaudio-equalizer.desktop
+
+[Desktop Entry]
+Version=1.0
+Name[fr]=Equalizer PulseAudio
+Name=PulseAudio Equalizer
+Comment[fr]=Démarrer l'Equalizer PulseAudio
+Comment=Start the PulseAudio Equalizer
+Exec=start-pulseaudio-equalizer
+Terminal=false
+Type=Application
+Icon=pulseaudio-equalizer
+X-GNOME-Autostart-Phase=Initialization
+X-KDE-autostart-phase=1
+
